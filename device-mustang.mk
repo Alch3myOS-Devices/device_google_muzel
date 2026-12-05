@@ -5,11 +5,47 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+PRODUCT_BUILD_IGNORE_APEX_CONTRIBUTION_CONTENTS := true
+
+ALCH3MY_MAINTAINER := Libra420T
+ALCH3MY_BUILD_TYPE := OFFICIAL
+
+TARGET_PIXEL_BOOT_ANIMATION_RES := 1080
+
+# Disable Artifact Requirements
+DISABLE_ARTIFACT_PATH_REQUIREMENTS := true
+
+# Pixel Device
+IS_PIXEL := true
+
+# GMS
+WITH_GMS := true
+TARGET_DEVICE_HAS_AICORE := true
+TARGET_DEVICE_HAS_DEVICE_PERSONALIZATION := true
+
+# Face Unlock
+TARGET_FACE_UNLOCK_SUPPORTED := true
+TARGET_SUPPORTS_GFU := true
+
+# Supports Blur
+TARGET_ENABLE_BLUR := true
+
+# Supports Under Display FingerPrint Sensor
+TARGET_HAS_UDFPS := true
+
+# Always use scudo for memory allocator
+PRODUCT_USE_SCUDO := true
+
 # Kernel
 TARGET_LINUX_KERNEL_VERSION := 6.6
 TARGET_KERNEL_DEVICE := muzel
-TARGET_KERNEL_DIR := device/google/$(TARGET_KERNEL_DEVICE)-kernels/$(TARGET_LINUX_KERNEL_VERSION)
-TARGET_KERNEL_PLATFORM_SOURCE := google/gs-$(TARGET_LINUX_KERNEL_VERSION)
+TARGET_KERNEL_PATH := device/google/muzel-kernels
+TARGET_KERNEL_DIR := $(TARGET_KERNEL_PATH)/6.6
+TARGET_BOARD_KERNEL_HEADERS := $(TARGET_KERNEL_DIR)/kernel-headers
+TARGET_PREBUILT_KERNEL := $(TARGET_KERNEL_DIR)/Image.lz4
+LOCAL_KERNEL := $(TARGET_KERNEL_DIR)/Image.lz4
+
+LOCAL_PATH := device/google/muzel
 
 ifneq ($(TARGET_BOOTS_16K),true)
 PRODUCT_16K_DEVELOPER_OPTION := true
@@ -41,7 +77,8 @@ PRODUCT_PACKAGES += \
     PixelUwbOverlayRG5Laguna \
     PixelWifiOverlay2025Mustang \
     SettingsMustangOverlay \
-    SystemUIGoogleOverlayVendorMustang
+    SystemUIGoogleOverlayVendorMustang \
+    Alch3mySettingsMustang
 
 PRODUCT_PACKAGES += \
     ApertureOverlayMustang

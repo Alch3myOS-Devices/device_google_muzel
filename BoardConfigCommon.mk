@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-FileCopyrightText: The Calyx Institute
 # SPDX-License-Identifier: Apache-2.0
-#
+
+BUILD_BROKEN_SRC_DIR_RW_ALLOWLIST += .repo
 
 # Security - must be defined before including BoardConfig-common.mk
 BOOT_SECURITY_PATCH := 2026-08-05

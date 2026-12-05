@@ -5,27 +5,27 @@
 #
 
 # Inherit some common stuff
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/alch3my/config/common_full_phone.mk)
 
 # Inherit device configuration
-DEVICE_CODENAME := blazer
+DEVICE_CODENAME := frankel
 DEVICE_PATH := device/google/muzel
-VENDOR_PATH := vendor/google/blazer
+VENDOR_PATH := vendor/google/frankel
 $(call inherit-product, $(DEVICE_PATH)/aosp_$(DEVICE_CODENAME).mk)
 
 # Device identifier. This must come after all inclusions
-PRODUCT_NAME := lineage_$(DEVICE_CODENAME)
+PRODUCT_NAME := alch3my_$(DEVICE_CODENAME)
 PRODUCT_SYSTEM_BRAND := google
 PRODUCT_SYSTEM_MANUFACTURER := Google
 PRODUCT_SYSTEM_NAME := generic_system_google
 
 # Boot animation
-TARGET_SCREEN_HEIGHT := 2856
-TARGET_SCREEN_WIDTH := 1280
+TARGET_SCREEN_HEIGHT := 2424
+TARGET_SCREEN_WIDTH := 1080
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="blazer-user 17 CP2A.260805.005 15828068 release-keys" \
-    BuildFingerprint=google/blazer/blazer:17/CP2A.260805.005/15828068:user/release-keys \
+    BuildDesc="frankel-user 17 CP2A.260805.005 15828068 release-keys" \
+    BuildFingerprint=google/frankel/frankel:17/CP2A.260805.005/15828068:user/release-keys \
     BuildSystemFingerprint=google/generic_system_google/generic:17/CP2A.260805.005/15828068:user/release-keys \
     DeviceProduct=$(DEVICE_CODENAME)
 
